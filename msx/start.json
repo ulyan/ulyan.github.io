@@ -1,0 +1,15 @@
+{
+  "name": "Kinopub TV",
+  "version": "1.0.0",
+  "parameter": "content:{PREFIX}{SERVER}/msx/start.json",
+  "action": "[settings:validate_links:0|link:http://next.cdnservices.link/bootstrap.html]",
+  "pages": [{
+    "items": [{
+      "type": "control",
+      "layout": "0,0,4,1",
+      "image": "http://next.cdnservices.link/msx/logo512.png",
+      "label": "Kinopub TV",
+      "action": "link:http://next.cdnservices.link/bootstrap.html"
+    }]
+  }]
+}
