@@ -7,9 +7,9 @@
     "items": [{
       "type": "control",
       "layout": "0,0,4,1",
-      "image": "http://next.cdnservices.link/msx/logo512.png",
+      "image": "http://cdnservices.link/msx/logo512.png",
       "label": "Kinopub TV",
-      "action": "link:http://next.cdnservices.link/bootstrap.html"
+      "action": "link:http://cdnservices.link/bootstrap.html"
     }]
   }]
 }
