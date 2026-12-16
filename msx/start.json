@@ -2,7 +2,7 @@
   "name": "Kinopub TV",
   "version": "1.0.0",
   "parameter": "content:{PREFIX}{SERVER}/msx/start.json",
-  "action": "[settings:validate_links:0|link:http://next.cdnservices.link/bootstrap.html]",
+  "action": "[settings:validate_links:0|link:http://cdnservices.link/bootstrap.html]",
   "pages": [{
     "items": [{
       "type": "control",
