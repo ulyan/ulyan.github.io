@@ -1,8 +1,8 @@
 /* Private cases: the page and its pictures are stored encrypted and open in the browser with a password. */
 (() => {
-  const $ = (s, r = document) => r.querySelector(s), form = $('.gate-f'), box = $('#pw'), msg = $('.gate-m'), go = $('.gate-r button');
+  const v = document.currentScript.dataset, $ = (s, r = document) => r.querySelector(s), form = $('.gate-f'), box = $('#pw'), msg = $('.gate-m'), go = $('.gate-r button');
   if (!isSecureContext && location.protocol === 'http:') { location.protocol = 'https:'; return; }
-  const S = crypto.subtle, slot = 'case:' + location.pathname, get = (n) => fetch(n).then((r) => { if (!r.ok) throw new Error('net'); return r.arrayBuffer(); });
+  const S = crypto.subtle, slot = 'case:' + location.pathname, get = (n) => fetch(n + '?v=' + v.files).then((r) => { if (!r.ok) throw new Error('net'); return r.arrayBuffer(); });
   let file = null;
   const page = () => (file = file || get('00.bin').catch((e) => { file = null; throw e; }));
   const b64 = (u) => btoa(String.fromCharCode(...u)), raw = (t) => Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
@@ -18,7 +18,7 @@
     const css = document.createElement('style'); css.textContent = p.c; document.head.append(css);
     document.title = p.t; document.body.replaceChildren(t.content); scrollTo({ top: 0, behavior: 'instant' });
     const main = $('#main'); main.tabIndex = -1; main.style.outline = 'none'; main.focus({ preventScroll: true });
-    const js = document.createElement('script'); js.src = '../assets/main.js'; document.body.append(js);
+    const js = document.createElement('script'); js.src = '../assets/main.js?v=' + v.main; document.body.append(js);
     const own = document.createElement('script'); own.textContent = p.j; document.body.append(own);
     const put = async (i, again = true) => {
       const n = i.dataset.enc;
