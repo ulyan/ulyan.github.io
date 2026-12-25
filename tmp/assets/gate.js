@@ -16,7 +16,7 @@
     const pics = [...t.content.querySelectorAll('img[data-enc]')];
     pics.forEach((i) => { i.src = `data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='${i.getAttribute('width')}' height='${i.getAttribute('height')}'/%3E`; });
     const css = document.createElement('style'); css.textContent = p.c; document.head.append(css);
-    document.title = p.t; document.body.replaceChildren(t.content); scrollTo({ top: 0, behavior: 'instant' });
+    document.title = p.t; document.body.className = ''; document.body.replaceChildren(t.content); scrollTo({ top: 0, behavior: 'instant' });
     const main = $('#main'); main.tabIndex = -1; main.style.outline = 'none'; main.focus({ preventScroll: true });
     const js = document.createElement('script'); js.src = '../assets/main.js?v=' + v.main; document.body.append(js);
     const own = document.createElement('script'); own.textContent = p.j; document.body.append(own);

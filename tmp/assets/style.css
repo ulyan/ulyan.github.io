@@ -161,7 +161,9 @@ a:hover>.pic::after,a:focus-visible>.pic::after{opacity:1}
 .badges a.badge:focus-visible{border-radius:50%}
 
 /* password page */
-.gate{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-block:140px 96px}
+.gate-page{min-height:100svh;display:flex;flex-direction:column}
+.gate{flex:1;display:flex;flex-direction:column;justify-content:center;padding-block:140px 64px}
+.gate-foot{padding-block:0 96px}
 .gate-f{display:flex;flex-direction:column;gap:24px;max-width:576px}
 .gate-r{display:flex;gap:16px;margin-top:8px}
 .gate-r input{flex:1;min-width:0;height:64px;padding:0 24px;border:1.5px solid var(--muted);border-radius:8px;background:var(--surface);color:var(--text);font:500 20px/28px var(--mono)}
@@ -172,8 +174,6 @@ a:hover>.pic::after,a:focus-visible>.pic::after{opacity:1}
 .gate-r button:hover{background:#d8ee85}
 .gate-r button:disabled{opacity:.6;cursor:default}
 .gate-m{min-height:26px}
-.gate .muted a{color:var(--accent)}
-.gate .muted a:hover{text-decoration:underline;text-underline-offset:4px}
 
 /* step dots */
 .rail{position:absolute;z-index:5;top:240px;bottom:96px;left:calc((var(--pad) - 40px)/2);width:40px;pointer-events:none}
@@ -250,7 +250,7 @@ a:hover>.pic::after,a:focus-visible>.pic::after{opacity:1}
   .grid3{gap:36px}.item.up{gap:16px}
   .two{gap:12px}
   .scrollx{overflow-x:auto;scrollbar-width:none}.scrollx img{width:auto;height:480px;max-width:none}
-  .gate{padding-block:100px 56px}.gate-r{flex-direction:column}.gate-r input,.gate-r button{height:56px;flex:none}
+  .gate{padding-block:100px 40px}.gate-foot{padding-block:0 56px}.gate-r{flex-direction:column}.gate-r input,.gate-r button{height:56px;flex:none}
   .metrics{gap:12px}.metrics.col{gap:12px}
   .pair{gap:var(--step)}.pair .step{gap:20px}.pair .step>div{order:-1}
   .step,.step.wide{gap:24px;scroll-margin-top:24px}
