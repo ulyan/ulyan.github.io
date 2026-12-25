@@ -2,6 +2,14 @@
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const calm = matchMedia('(prefers-reduced-motion: reduce)');
 
+  /* a page opened from a link starts at the top; back, forward, and reload keep their place */
+  const nav = performance.getEntriesByType('navigation')[0];
+  if (!location.hash && (!nav || nav.type === 'navigate')) {
+    let moved = false; ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach((n) => addEventListener(n, () => { moved = true; }, { once: true, passive: true }));
+    const top = () => { if (!moved && scrollY) scrollTo({ top: 0, behavior: 'instant' }); };
+    top(); addEventListener('load', top); setTimeout(top, 400);
+  }
+
   /* menu */
   const btn = $('.menu-btn'), pop = $('.menu-pop');
   if (btn) {
