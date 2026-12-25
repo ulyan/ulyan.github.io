@@ -18,10 +18,10 @@
     const css = document.createElement('style'); css.textContent = p.c; document.head.append(css);
     document.title = p.t; document.body.className = ''; document.body.replaceChildren(t.content); scrollTo({ top: 0, behavior: 'instant' });
     const main = $('#main'); main.tabIndex = -1; main.style.outline = 'none'; main.focus({ preventScroll: true });
-    const js = document.createElement('script'); js.src = '../assets/main.js?v=' + v.main; document.body.append(js);
+    const js = document.createElement('script'); js.src = '../assets/main.min.js?v=' + v.main; document.body.append(js);
     const own = document.createElement('script'); own.textContent = p.j; document.body.append(own);
     const put = async (i, again = true) => {
-      const n = i.dataset.enc;
+      const n = i.dataset.enc + ('big' in i.dataset && innerWidth * devicePixelRatio > 2900 ? 'x' : '');
       try { i.src = URL.createObjectURL(new Blob([await open(key, await get(n + '.bin'), n)], { type: 'image/webp' })); i.removeAttribute('data-enc'); }
       catch (e) { if (again) { await new Promise((r) => setTimeout(r, 1500)); return put(i, false); } }
     };

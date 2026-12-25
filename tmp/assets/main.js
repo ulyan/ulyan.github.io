@@ -34,7 +34,6 @@
       if (!past && scrollY + innerHeight >= document.documentElement.scrollHeight - 4) k = list.length - 1;
       list.forEach((p, i) => {
         if (i === k) p[0].setAttribute('aria-current', 'true'); else p[0].removeAttribute('aria-current');
-        if (past) p[0].classList.toggle('past', i < k);
       });
     };
   };
@@ -116,7 +115,7 @@
   $$('.ba').forEach((el) => {
     const knob = $('.knob', el); let p = 41, held = false, raf = 0;
     const set = (v) => { p = Math.min(100, Math.max(0, v)); el.style.setProperty('--p', p + '%'); knob.setAttribute('aria-valuenow', Math.round(p)); knob.setAttribute('aria-valuetext', Math.round(p) + '% config file, ' + Math.round(100 - p) + '% TOMS widget'); };
-    const pos = (e) => { const r = el.getBoundingClientRect(), m = 28 / r.width * 100; set(Math.min(100 - m, Math.max(m, (e.clientX - r.left) / r.width * 100))); };
+    const pos = (e) => { const r = el.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); };
     const take = () => { held = true; cancelAnimationFrame(raf); };
     el.addEventListener('pointerdown', (e) => { if (e.button) return; take(); el.classList.add('drag', 'mouse'); el.setPointerCapture(e.pointerId); if (e.pointerType === 'mouse' || e.target.closest('.knob')) pos(e); knob.focus({ preventScroll: true }); });
     el.addEventListener('pointermove', (e) => { if (el.hasPointerCapture(e.pointerId)) pos(e); });
