@@ -118,10 +118,13 @@
     const set = (v) => { p = Math.min(100, Math.max(0, v)); el.style.setProperty('--p', p + '%'); knob.setAttribute('aria-valuenow', Math.round(p)); knob.setAttribute('aria-valuetext', Math.round(p) + '% config file, ' + Math.round(100 - p) + '% TOMS widget'); };
     const pos = (e) => { const r = el.getBoundingClientRect(), m = 28 / r.width * 100; set(Math.min(100 - m, Math.max(m, (e.clientX - r.left) / r.width * 100))); };
     const take = () => { held = true; cancelAnimationFrame(raf); };
-    el.addEventListener('pointerdown', (e) => { if (e.button) return; take(); el.setPointerCapture(e.pointerId); if (e.pointerType === 'mouse' || e.target.closest('.knob')) pos(e); knob.focus({ preventScroll: true }); });
+    el.addEventListener('pointerdown', (e) => { if (e.button) return; take(); el.classList.add('drag', 'mouse'); el.setPointerCapture(e.pointerId); if (e.pointerType === 'mouse' || e.target.closest('.knob')) pos(e); knob.focus({ preventScroll: true }); });
     el.addEventListener('pointermove', (e) => { if (el.hasPointerCapture(e.pointerId)) pos(e); });
     el.addEventListener('click', (e) => { if (e.detail) pos(e); });
+    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach((n) => el.addEventListener(n, () => el.classList.remove('drag')));
+    knob.addEventListener('blur', () => el.classList.remove('mouse'));
     knob.addEventListener('keydown', (e) => {
+      el.classList.remove('mouse');
       const s = { ArrowLeft: -4, ArrowDown: -4, ArrowRight: 4, ArrowUp: 4, PageDown: -20, PageUp: 20 }[e.key];
       if (s) { e.preventDefault(); take(); set(p + s); } else if (e.key === 'Home') { e.preventDefault(); take(); set(0); } else if (e.key === 'End') { e.preventDefault(); take(); set(100); }
     });
